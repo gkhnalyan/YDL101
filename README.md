@@ -1,5 +1,5 @@
 # YDL 101
 
-Haftalık İngilizce etkinlik sayfaları.
+İngilizce etkinlik sayfaları.
 
 Site: https://gkhnalyan.github.io/YDL101/
