@@ -2,4 +2,4 @@
 
 Haftalık İngilizce etkinlik sayfaları.
 
-Site: https://gkhnalyan.github.io/ydl101/
+Site: https://gkhnalyan.github.io/YDL101/
