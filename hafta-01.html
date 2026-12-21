@@ -43,6 +43,7 @@ body.on header,body.on #map,body.on .end{display:none}body:not(.on) .act{display
 section>.in{display:grid;gap:18px}.act .hint{margin-top:6px}
 button,select,input,textarea{font:inherit;color:inherit}
 button{min-height:46px;padding:9px 18px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font-weight:600;cursor:pointer;text-align:start;overflow-wrap:anywhere}
+[hidden]{display:none!important}
 button:hover:not(:disabled){border-color:var(--red)}button:disabled{cursor:default}
 :focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 .go{background:var(--red);border-color:var(--red);color:var(--onred)}
@@ -68,6 +69,7 @@ button:hover:not(:disabled){border-color:var(--red)}button:disabled{cursor:defau
 .lp{display:grid;gap:14px;background:var(--pale);border-radius:18px;padding:18px}.lp .meter{background:var(--line)}
 .boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.boxes button{min-height:104px;display:grid;align-content:start;gap:4px;text-align:center;font:700 22px/1.2 "Baloo 2",sans-serif}.boxes small{font:600 14px/1.3 "Nunito Sans",sans-serif;color:var(--soft)}.boxes .good small{color:inherit}
 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.mem button{min-height:92px;text-align:center;padding:6px;background:var(--red);border-color:var(--red);color:var(--onred);overflow-wrap:break-word}.mem .up{background:var(--bg);color:inherit}
+.pic svg{display:block;width:180px;height:180px;margin-bottom:14px;border-radius:24px}
 .fields{display:grid;gap:12px}.fields fieldset{border:0;margin:0;padding:0 0 12px;border-bottom:1px dashed var(--line);display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center}.fields legend{float:left;font-weight:700;padding:0}.card{border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
 .clock{font:700 44px/1 "Baloo 2",sans-serif;color:var(--red)}
 .phone{max-width:460px;border:2px solid var(--line);border-radius:26px;padding:16px;display:grid;gap:12px}.msg{max-width:84%;border-radius:4px 18px 18px 18px;background:var(--pink);padding:10px 14px;justify-self:start}.msg.me{justify-self:end;background:var(--teal);color:var(--bg);border-radius:18px 4px 18px 18px}
@@ -85,6 +87,7 @@ h2:focus{outline:none}.end{background:var(--pink)}.big{font:700 clamp(52px,9vw,8
 .bars i{height:12px;border-radius:6px;background:linear-gradient(var(--teal),var(--teal)) 0/var(--p) 100% no-repeat var(--bg)}
 @media(max-width:700px){header .in,.sum{grid-template-columns:minmax(0,1fr)}header .txt{padding-bottom:0}.two{gap:8px}.two button{padding:8px 10px;font-size:15px}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.mem button{font-size:15px;min-height:78px}.fields fieldset{grid-template-columns:minmax(0,1fr)}td,th{font-size:15px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -119,8 +122,11 @@ h2:focus{outline:none}.end{background:var(--pink)}.big{font:700 clamp(52px,9vw,8
 <script>
 const WEEK = {
   no: 1,
+  wordAudio: true, // kelimeler de kayıtlı sesle okunur
   title: "Nice to meet you!",
-  lead: "Kendinizi tanıtın, yeni insanlarla tanışın, özne ve nesne zamirlerini öğrenin.",
+  lead: "Kendinizi tanıtın, yeni insanlarla tanışın, özne ve nesne zamirlerini öğrenin. Etiketinize adınızı yazıp başlayın.",
+  hero: `<div class="tag"><b>Hello</b><label for="myname">my name is</label><input id="myname" maxlength="18" autocomplete="off" placeholder="Adınız"></div>`,
+  greet: n => { document.getElementById("hi1").textContent = n ? `Hi, ${n}!` : "Hello! I am Jack."; },
   search: "Interactive A1 English lesson page for Turkish speakers, week 1: introductions, subject and object pronouns. Eighteen short activities on a colourful map: word cards, memory game, sorting, sentence building, recorded dialogues, dictation, a chat simulation and a scored quiz.",
   // Konuşmacılar: g cinsiyet (f/m), saç, ten ve kıyafet renkleri
   people: {
@@ -149,7 +155,7 @@ const WEEK = {
 </svg>`,
   stages: [["Öğren", ["ozet", "kelimeler", "hafiza"]], ["Alıştır", ["tanisma", "ozne", "nesne", "cumle", "hata", "hiz"]], ["Dinle ve konuş", ["diyalog", "kayit", "radyo", "dikte", "canlandir"]], ["Kullan", ["okuma", "mesaj", "yazma", "test"]]],
   parts: [
-    { id: "ozet", type: "summary", name: "Konu özeti", hint: "Etkinliklere başlamadan önce kuralları bir kez gözden geçirin.",
+    { id: "ozet", type: "summary", head: ["Özne", "Türkçe", "Nesne", "Örnek"], name: "Konu özeti", hint: "Etkinliklere başlamadan önce kuralları bir kez gözden geçirin.",
       rows: [["I","ben","me","She calls me."],["you","sen / siz","you","I know you."],["he","o (erkek)","him","We help him."],["she","o (kadın)","her","Tom loves her."],["it","o (nesne, hayvan)","it","Open it, please."],["we","biz","us","He sees us."],["they","onlar","them","I like them."]],
       tips: [["Fiilden önce mi, sonra mı?","Boşluk fiilden önceyse özne zamiri gelir: She is my teacher. Fiilden ya da edattan sonraysa nesne zamiri gelir: I like her."],
         ["Her cümlede özne olur","“Am a student.” denmez. Doğrusu: I am a student. Sıra her zaman özne, fiil, nesnedir."],
@@ -161,6 +167,7 @@ const WEEK = {
     { id: "tanisma", type: "match", name: "Soruyu cevabıyla eşleştir", hint: "Önce soldan bir ifade, sonra sağdan ona uyan cevabı seçin.",
       items: [["Good morning, Professor!","Good morning! How are you?"],["What is your name?","My name is Adam."],["How old are you?","I am 20 years old."],["Where are you from?","I am from Boston."],["Where do you live?","I live in Bristol."],["What do you study?","I study law."],["What is your job?","I am an engineer."],["Nice to meet you.","Nice to meet you, too."]] },
     { id: "ozne", type: "sort", name: "Zamir kutuları", hint: "Renkli bölümün yerine hangi özne zamiri gelir? Doğru kutuya dokunun.",
+      help: "Tekil mi çoğul mu, kişi mi nesne mi? Bir daha düşünün.",
       boxes: ["He","She","It","We","You","They"],
       items: [
         ["[Peter] is a very hard-working student.","He","Peter tek bir erkek: he."],
@@ -205,7 +212,7 @@ const WEEK = {
     { id: "diyalog", type: "chat", name: "Diyaloğu tamamla", hint: "Daniel ve Alice yeni tanışıyor. Soru işaretli boşluğa uyan kelimeyi seçin, sonunda diyaloğu dinleyin.",
       bank: ["am","Nice","What","Where","too","live","study","her","She"],
       lines: [["Daniel","Hello! My name is Daniel. {What} is your name?","friendly"],["Alice","Hi, Daniel! I {am} Alice. {Nice} to meet you.","warm, smiling"],["Daniel","Nice to meet you, {too}. {Where} are you from?","friendly, curious"],["Alice","I am from Chicago, but I {live} in London now. I {study} medicine at university.","warm"],["Daniel","Great! I study law. Mrs. Brown is my teacher. I like {her} very much.","happy"],["Alice","Oh, I know Mrs. Brown! {She} is my neighbour.","surprised, happy"],["Daniel","Really? It is a small world!","surprised, laughing a little"]] },
-    { id: "kayit", type: "form", name: "Kayıt formu", hint: "Sophie öğrenci işlerinde kart çıkarıyor. Konuşmayı dinleyin ve formu onun bilgileriyle doldurun.",
+    { id: "kayit", type: "form", card: "Student Card", name: "Kayıt formu", hint: "Sophie öğrenci işlerinde kart çıkarıyor. Konuşmayı dinleyin ve formu onun bilgileriyle doldurun.",
       lines: [["Mr. Wilson","Good afternoon. Welcome to the student office. How can I help you?","polite, professional"],["Sophie","Good afternoon. I am a new student. I need a student card.","polite, a little shy"],["Mr. Wilson","Of course. What is your name, please?","polite, kind"],["Sophie","My name is Sophie Taylor.","polite, clear"],["Mr. Wilson","Thank you, Sophie. How old are you?","kind"],["Sophie","I am twenty years old.","clear"],["Mr. Wilson","And where are you from?","kind"],["Sophie","I am from Chicago, but I live in Manchester now.","relaxed"],["Mr. Wilson","What do you study?","interested"],["Sophie","I study medicine. I want to be a doctor.","proud"],["Mr. Wilson","Great. Here is your card, Sophie. Have a nice day!","warm"],["Sophie","Thank you very much. Goodbye!","happy, thankful"]],
       items: [
         { q: "Name", a: "Sophie Taylor", o: ["Sophie Miller","Sophie Taylor","Sarah Taylor"] },
@@ -247,7 +254,9 @@ const WEEK = {
         { q: "Jack and I are in the café now. Do you know Jack?", a: "Yes, I know him.", o: ["Yes, I know him.","Yes, I know he.","Yes, I know her."], why: "Jack bir erkek ve zamir fiilden sonra geliyor: him." },
         { q: "Great! Come and sit with us!", a: "Thanks! Please wait for me.", o: ["Thanks! Please wait for I.","Thanks! Please wait for my.","Thanks! Please wait for me."], why: "For edatından sonra nesne zamiri gelir: me." },
         { q: "OK! See you soon!", a: "See you, Emma!", o: ["Good evening, Emma!","See you, Emma!","Nice to meet you, Emma!"], why: "Vedalaşırken “See you” denir. Good evening bir karşılaşma sözüdür." }] },
-    { id: "yazma", type: "intro", name: "Kendini ve arkadaşını tanıt", hint: "Alanları İngilizce doldurun, tanıtımınız altta oluşsun. Sonra sesli okuyup kendi cümlelerinizi ekleyin." },
+    { id: "yazma", type: "intro", name: "Kendini ve arkadaşını tanıt", hint: "Alanları İngilizce doldurun, tanıtımınız altta oluşsun. Sonra sesli okuyup kendi cümlelerinizi ekleyin.",
+      fields: [["age","Yaşınız","19"],["from","Memleketiniz","Boston"],["city","Yaşadığınız şehir","London"],["dep","Bölümünüz (İngilizce)","nursing"],["like","Sevdiğiniz şey (İngilizce)","music"],["fr","Arkadaşınızın adı","Tom"],["fage","Arkadaşınızın yaşı","20"],["g","Arkadaşınız için","he / him",["he / him","she / her"]]],
+      compose: (v, name) => { const [sub, obj] = v("g").split(" / "), Sub = sub[0].toUpperCase() + sub.slice(1); return `Hello! My name is ${name || "Kate"}. I am ${v("age")} years old. I am from ${v("from")}, and I live in ${v("city")} now. I study ${v("dep")} at university. I like ${v("like")}.\n\nThis is my friend, ${v("fr")}. ${Sub} is ${v("fage")} years old. I like ${obj} very much, and I always help ${obj} with English.`; } },
     { id: "test", type: "choice", name: "Mini test", hint: "Haftanın sekiz soruluk değerlendirmesi.",
       items: [
         { q: "___ am from Dublin, and ___ live in London now.", a: "I / I", o: ["Me / I","I / I","I / me","My / I"], why: "İki boşluk da fiilden önce, ikisi de özne: I." },
@@ -269,13 +278,13 @@ let st = { name: "", score: {}, seen: {}, form: {}, text: "" };
 try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const scored = WEEK.parts.filter(p => ["match", "choice", "order", "chat", "hunt", "dictation", "reading", "sort", "form", "listen", "message"].includes(p.type));
-const LABEL = { summary: "Kısa kurallar", cards: "Dinle ve öğren", memory: "Oyun", match: "Eşleştir", sort: "Sınıflandır", choice: "Seç", order: "Sırala", hunt: "Bul ve düzelt", speed: "Zamana karşı", chat: "Tamamla ve dinle", form: "Dinle ve doldur", listen: "Dinle ve yanıtla", dictation: "Dinle ve yaz", roleplay: "Dinle ve konuş", reading: "Oku ve yanıtla", message: "Mesajlaş", intro: "Yaz" };
+const scored = WEEK.parts.filter(p => ["match", "choice", "order", "chat", "hunt", "dictation", "reading", "sort", "form", "listen", "message", "transform"].includes(p.type));
+const LABEL = { summary: "Kısa kurallar", cards: "Dinle ve öğren", memory: "Oyun", match: "Eşleştir", sort: "Sınıflandır", choice: "Seç", order: "Sırala", hunt: "Bul ve düzelt", speed: "Zamana karşı", chat: "Tamamla ve dinle", form: "Dinle ve doldur", listen: "Dinle ve yanıtla", dictation: "Dinle ve yaz", transform: "Dönüştür ve yaz", roleplay: "Dinle ve konuş", reading: "Oku ve yanıtla", message: "Mesajlaş", intro: "Yaz" };
 const ICON = { // 48x48 çizimler
   summary: '<path d="M8 10h14q2 0 2 3v27q0-3-3-3H8zM40 10H26q-2 0-2 3v27q0-3 3-3h13z"/>', cards: '<rect x="8" y="14" width="22" height="28" rx="4"/><path d="M18 8h18a4 4 0 0 1 4 4v22" fill="none"/>', memory: '<rect x="6" y="6" width="16" height="16" rx="4"/><rect x="26" y="26" width="16" height="16" rx="4"/><rect x="26" y="6" width="16" height="16" rx="4" fill="none"/><rect x="6" y="26" width="16" height="16" rx="4" fill="none"/>',
   match: '<circle cx="11" cy="14" r="6"/><circle cx="37" cy="34" r="6"/><path d="M17 16l15 15" fill="none"/>', sort: '<path d="M6 24h36l-4 18H10z"/><path d="M24 6v12M18 13l6 6 6-6" fill="none"/>', choice: '<circle cx="24" cy="24" r="17" fill="none"/><path d="M16 24l6 7 11-13" fill="none"/>', order: '<rect x="5" y="8" width="16" height="13" rx="3"/><rect x="25" y="8" width="18" height="13" rx="3" fill="none"/><rect x="5" y="27" width="38" height="13" rx="3"/>',
   hunt: '<circle cx="20" cy="20" r="13" fill="none"/><path d="M30 30l12 12" fill="none"/><path d="M15 15l10 10M25 15L15 25" fill="none"/>', speed: '<circle cx="24" cy="27" r="16"/><path d="M19 5h10" fill="none"/><path d="M24 27l7-8" class="w" fill="none"/>', chat: '<path d="M5 9h28v19H17l-8 7v-7H5z"/><path d="M38 17h5v19h-4v6l-7-6H20" fill="none"/>', form: '<rect x="9" y="6" width="30" height="37" rx="4"/><path d="M16 17h16M16 25h16M16 33h9" class="w" fill="none"/>',
-  listen: '<path d="M8 30V24a16 16 0 0 1 32 0v6" fill="none"/><rect x="5" y="27" width="10" height="15" rx="4"/><rect x="33" y="27" width="10" height="15" rx="4"/>', dictation: '<path d="M8 40l3-11L33 7l8 8-22 22z"/>', roleplay: '<rect x="17" y="4" width="14" height="24" rx="7"/><path d="M10 22a14 14 0 0 0 28 0M24 36v8" fill="none"/>', reading: '<rect x="8" y="6" width="32" height="37" rx="3"/><path d="M15 16h18M15 23h18M15 30h11" class="w" fill="none"/>', message: '<rect x="12" y="4" width="24" height="41" rx="5"/><path d="M18 15h12M18 22h8" class="w" fill="none"/>', intro: '<circle cx="24" cy="15" r="9"/><path d="M7 43q2-16 17-16t17 16z"/>' };
+  listen: '<path d="M8 30V24a16 16 0 0 1 32 0v6" fill="none"/><rect x="5" y="27" width="10" height="15" rx="4"/><rect x="33" y="27" width="10" height="15" rx="4"/>', transform: '<path d="M8 17h28M29 9l8 8-8 8M40 32H12M19 24l-8 8 8 8" fill="none"/>', dictation: '<path d="M8 40l3-11L33 7l8 8-22 22z"/>', roleplay: '<rect x="17" y="4" width="14" height="24" rx="7"/><path d="M10 22a14 14 0 0 0 28 0M24 36v8" fill="none"/>', reading: '<rect x="8" y="6" width="32" height="37" rx="3"/><path d="M15 16h18M15 23h18M15 30h11" class="w" fill="none"/>', message: '<rect x="12" y="4" width="24" height="41" rx="5"/><path d="M18 15h12M18 22h8" class="w" fill="none"/>', intro: '<circle cx="24" cy="15" r="9"/><path d="M7 43q2-16 17-16t17 16z"/>' };
 const icon = t => `<svg viewBox="0 0 48 48" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><style>.w{stroke:var(--bg)}</style>${ICON[t]}</svg>`;
 const face = n => {
   const [g, hair, skin, top] = WEEK.people[n] || ["f", "#35102b", "#e0a17a", "#08665f"];
@@ -367,9 +376,14 @@ const nextBtn = (box, last, fn) => { const b = document.createElement("button");
 const frame = (i, n, q, mid) => `<p class="count">Soru ${i + 1} / ${n}</p><p class="q" lang="en" tabindex="-1">${q}</p>${mid}<p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
 const fmt = q => esc(q).replace(/\[(.+?)\]/g, "<mark>$1</mark>").replace(/___/g, '<span class="gap">&nbsp;</span>');
 
+/* Yazılan cevapları karşılaştırmak için: büyük harf, noktalama ve kısaltma farkını yok sayar. */
+const plain = s => s.replace(/[İI]/g, "i").toLowerCase().replace(/ı/g, "i").replace(/[’‘´`]/g, "'")
+  .replace(/n't\b/g, " not").replace(/\bi'm\b/g, "i am").replace(/'re\b/g, " are").replace(/\b(he|she|it|what|where|who|how)'s\b/g, "$1 is").replace(/\b19\b/g, "nineteen")
+  .replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+
 const kinds = {
   summary(p, box) {
-    box.innerHTML = `<div class="sum"><div><table><thead><tr><th>Özne</th><th>Türkçe</th><th>Nesne</th><th>Örnek</th></tr></thead><tbody>${p.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="tips">${p.tips.map(t => `<div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join("")}</div></div>`;
+    box.innerHTML = `<div class="sum"><div><table><thead><tr>${p.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${p.rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="tips">${p.tips.map(t => `<div><h3>${esc(t[0])}</h3><p>${esc(t[1])}</p></div>`).join("")}</div></div>`;
   },
   cards(p, box) {
     let deck = mix(p.items), known = 0;
@@ -405,7 +419,7 @@ const kinds = {
     let i = 0, score = 0;
     const draw = () => {
       const it = p.items[i], o = it.keep ? it.o : mix(it.o);
-      box.innerHTML = frame(i, p.items.length, fmt(it.q), `<div class="row op">${o.map(x => `<button lang="en">${esc(x)}</button>`).join("")}</div>`);
+      box.innerHTML = frame(i, p.items.length, (it.pic ? `<span class="pic">${it.pic}</span>` : "") + fmt(it.q), `<div class="row op">${o.map(x => `<button lang="en">${esc(x)}</button>`).join("")}</div>`);
       if (i) $(".q", box).focus({ preventScroll: true });
       $(".op", box).onclick = e => {
         const b = e.target.closest("button"); if (!b || b.disabled) return;
@@ -422,7 +436,7 @@ const kinds = {
     let i = 0, score = 0;
     const draw = () => {
       const it = p.items[i]; let pick = [], tried = false; const w = it.w;
-      box.innerHTML = `<p class="count">Cümle ${i + 1} / ${p.items.length}</p><div class="row slot" lang="en" aria-label="Kurduğunuz cümle"></div><div class="row bank" lang="en"></div><p class="fb" aria-live="polite"></p><div class="row nx"><button class="go c">Kontrol et</button></div>`;
+      box.innerHTML = `<p class="count">${it.s.endsWith("?") ? "Soru cümlesi" : "Cümle"} ${i + 1} / ${p.items.length}</p><div class="row slot" lang="en" aria-label="Kurduğunuz cümle"></div><div class="row bank" lang="en"></div><p class="fb" aria-live="polite"></p><div class="row nx"><button class="go c">Kontrol et</button></div>`;
       const show = () => { const b = k => `<button data-k="${k}">${esc(w[k])}</button>`; $(".slot", box).innerHTML = pick.map(b).join(""); $(".bank", box).innerHTML = w.map((_, k) => pick.includes(k) ? "" : b(k)).join(""); };
       const end = ok => { $(".slot", box).innerHTML = `<span class="q">${esc(it.s)}</span>`; $(".bank", box).innerHTML = ""; $(".bank", box).onclick = null; $(".nx", box).innerHTML = ""; if (ok && !tried) score++; nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.order(p, box))); };
       show();
@@ -456,7 +470,7 @@ const kinds = {
     const draw = () => {
       hush();
       const it = p.items[d], who = [...new Set(it.lines.map(l => l[0]))];
-      box.innerHTML = `<div class="row">${p.items.map((x, k) => `<button data-d="${k}" aria-pressed="${k === d}" class="${k === d ? "sel" : ""}">${esc(x.t)}</button>`).join("")}</div><div class="row"><b>Rolünüz:</b>${who.map(w => `<button data-h="${esc(w)}" aria-pressed="${w === hide}" class="${w === hide ? "sel" : ""}">${esc(w)}</button>`).join("")}<button data-h="" class="${hide ? "" : "sel"}">Yalnızca dinle</button></div>${it.lines.map((l, k) => bubble(it, l, k)).join("")}<div class="row"><button class="go" data-all>Diyaloğu başlat</button><button data-slow>Yavaş</button><button data-stop>Durdur</button></div><p class="fb" aria-live="polite">${hide ? "Sıra size gelince konuşma durur. Gizli satırı görmek için üzerine dokunun." : "Tek bir satırı dinlemek için üzerine dokunun."}</p>`;
+      box.innerHTML = `<div class="row"${p.items.length < 2 ? " hidden" : ""}>${p.items.map((x, k) => `<button data-d="${k}" aria-pressed="${k === d}" class="${k === d ? "sel" : ""}">${esc(x.t)}</button>`).join("")}</div><div class="row"><b>Rolünüz:</b>${who.map(w => `<button data-h="${esc(w)}" aria-pressed="${w === hide}" class="${w === hide ? "sel" : ""}">${esc(w)}</button>`).join("")}<button data-h="" class="${hide ? "" : "sel"}">Yalnızca dinle</button></div>${it.lines.map((l, k) => bubble(it, l, k)).join("")}<div class="row"><button class="go" data-all>Diyaloğu başlat</button><button data-slow>Yavaş</button><button data-stop>Durdur</button></div><p class="fb" aria-live="polite">${hide ? "Sıra size gelince konuşma durur. Gizli satırı görmek için üzerine dokunun." : "Tek bir satırı dinlemek için üzerine dokunun."}</p>`;
       box.querySelectorAll(".say").forEach((x, k) => { x.setAttribute("role", "button"); x.tabIndex = 0; if (it.lines[k][0] === hide) x.classList.add("hide"); });
     };
     const on = k => { const L = box.querySelectorAll(".say"); L.forEach((x, j) => x.classList.toggle("now", j === k)); if (k < 0) markSeen(p); else L[k].scrollIntoView({ block: "nearest" }); };
@@ -494,7 +508,7 @@ const kinds = {
   },
   dictation(p, box) {
     let i = 0, score = 0;
-    const norm = s => s.replace(/[İI]/g, "i").toLowerCase().replace(/ı/g, "i").replace(/[’‘]/g, "'").replace(/\bi'm\b/g, "i am").replace(/\b19\b/g, "nineteen").replace(/\bshe's\b/g, "she is").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+    const norm = s => plain(s);
     const draw = () => {
       const s = p.items[i];
       box.innerHTML = `<p class="count">Cümle ${i + 1} / ${p.items.length}</p><div class="row"><button class="go a">Dinle</button><button class="b">Yavaş dinle</button></div><form class="play"><label for="dict">Duyduğunuz cümle</label><input class="dict" id="dict" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="go">Kontrol et</button></div></form><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
@@ -505,6 +519,21 @@ const kinds = {
         const ok = norm(v) === norm(s); if (ok) score++; fbk(box, ok, `<span lang="en">${esc(s)}</span>`);
         $("form button", box).disabled = true; $("#dict").readOnly = true;
         nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.dictation(p, box)));
+      };
+    };
+    draw();
+  },
+  transform(p, box) {
+    let i = 0, score = 0;
+    const draw = () => {
+      const it = p.items[i];
+      box.innerHTML = `<p class="count">Cümle ${i + 1} / ${p.items.length}</p><p class="q" lang="en" tabindex="-1">${esc(it.q)}</p><form class="play"><label for="tr-${p.id}">${esc(p.ask)}</label><input class="dict" id="tr-${p.id}" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false"><div class="row"><button class="go">Kontrol et</button></div></form><p class="fb" aria-live="polite"></p><div class="row nx"></div>`;
+      const inp = $("input", box); if (i) inp.focus({ preventScroll: true });
+      $("form", box).onsubmit = e => {
+        e.preventDefault(); if (!inp.value.trim()) { $(".fb", box).textContent = "Önce cümleyi yazın."; return; }
+        const ok = plain(inp.value) === plain(it.a) && !/amn['’]?t/i.test(inp.value); if (ok) score++;
+        fbk(box, ok, `<span lang="en">${esc(it.a)}</span> ${esc(it.why || "")}`); $("form button", box).disabled = true; inp.readOnly = true;
+        nextBtn(box, i + 1 === p.items.length, () => ++i < p.items.length ? draw() : finish(p, box, score, () => kinds.transform(p, box)));
       };
     };
     draw();
@@ -537,7 +566,7 @@ const kinds = {
     show();
     $(".boxes", box).onclick = e => {
       const b = e.target.closest("button"); if (!b) return; const k = +b.dataset.k, it = items[i];
-      if (p.boxes[k] !== it.a) { miss = true; fbk(box, false, "Tekil mi çoğul mu, kişi mi nesne mi? Bir daha düşünün."); return; }
+      if (p.boxes[k] !== it.a) { miss = true; fbk(box, false, esc(p.help)); return; }
       if (!miss) score++; miss = false; got[k].push(it.q.match(/\[(.+?)\]/)[1]); $("small", b).textContent = got[k].join(", ");
       b.classList.add("good"); setTimeout(() => b.classList.remove("good"), 600); fbk(box, true, esc(it.why));
       if (++i < items.length) show(); else { $(".boxes", box).onclick = null; setTimeout(() => finish(p, box, score, () => kinds.sort(p, box)), 1600); }
@@ -557,7 +586,7 @@ const kinds = {
     };
   },
   form(p, box) {
-    box.innerHTML = `<div class="lp"></div><form class="card"><h3>Student Card</h3><div class="fields" lang="en">${p.items.map((it, i) => `<fieldset><legend>${esc(it.q)}</legend><div class="row">${it.o.map(o => `<button type="button" data-i="${i}" aria-pressed="false">${esc(o)}</button>`).join("")}</div></fieldset>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row nx"><button class="go">Formu kontrol et</button></div></form>`;
+    box.innerHTML = `<div class="lp"></div><form class="card"><h3>${esc(p.card)}</h3><div class="fields" lang="en">${p.items.map((it, i) => `<fieldset><legend>${esc(it.q)}</legend><div class="row">${it.o.map(o => `<button type="button" data-i="${i}" aria-pressed="false">${esc(o)}</button>`).join("")}</div></fieldset>`).join("")}</div><p class="fb" aria-live="polite"></p><div class="row nx"><button class="go">Formu kontrol et</button></div></form>`;
     listenBox(p, $(".lp", box)); const pick = {};
     $(".fields", box).onclick = e => { const b = e.target.closest("button"); if (!b || b.disabled) return; pick[b.dataset.i] = b.textContent; b.parentNode.querySelectorAll("button").forEach(x => { x.classList.toggle("sel", x === b); x.setAttribute("aria-pressed", x === b); }); };
     $("form", box).onsubmit = e => {
@@ -588,11 +617,10 @@ const kinds = {
     draw();
   },
   intro(p, box) {
-    const F = [["age","Yaşınız","19"],["from","Memleketiniz","Boston"],["city","Yaşadığınız şehir","London"],["dep","Bölümünüz (İngilizce)","nursing"],["like","Sevdiğiniz şey (İngilizce)","music"],["fr","Arkadaşınızın adı","Tom"],["fage","Arkadaşınızın yaşı","20"]];
-    box.innerHTML = `<div class="form">${F.map(([k, l, e]) => `<label for="f-${k}">${l}<input id="f-${k}" data-f="${k}" maxlength="40" autocomplete="off" placeholder="${e}" ${/age/.test(k) ? 'inputmode="numeric"' : ""}></label>`).join("")}<label for="f-g">Arkadaşınız için<select id="f-g" data-f="g"><option value="he">he / him</option><option value="she">she / her</option></select></label></div><label for="mytext"><b>Tanıtım metniniz</b></label><textarea id="mytext" lang="en" spellcheck="false"></textarea><div class="row"><button class="go c">Metni kopyala</button><button class="m">Alanlardan yeniden oluştur</button></div><p class="fb" aria-live="polite">Boş bıraktığınız alanlarda örnek bilgiler görünür.</p>`;
+    const F = p.fields;
+    box.innerHTML = `<div class="form">${F.map(([k, l, e, o]) => `<label for="f-${k}">${esc(l)}${o ? `<select id="f-${k}" data-f="${k}">${o.map(x => `<option>${esc(x)}</option>`).join("")}</select>` : `<input id="f-${k}" data-f="${k}" maxlength="40" autocomplete="off" placeholder="${esc(e)}" ${/age/.test(k) ? 'inputmode="numeric"' : ""}>`}</label>`).join("")}</div><label for="mytext"><b>Tanıtım metniniz</b></label><textarea id="mytext" lang="en" spellcheck="false"></textarea><div class="row"><button class="go c">Metni kopyala</button><button class="m">Alanlardan yeniden oluştur</button></div><p class="fb" aria-live="polite">Boş bıraktığınız alanlarda örnek bilgiler görünür.</p>`;
     const T = $("textarea", box), make = () => {
-      const v = k => (st.form[k] || "").trim() || F.find(f => f[0] === k)[2], she = st.form.g === "she";
-      T.value = `Hello! My name is ${st.name.trim() || "Kate"}. I am ${v("age")} years old. I am from ${v("from")}, and I live in ${v("city")} now. I study ${v("dep")} at university. I like ${v("like")}.\n\nThis is my friend, ${v("fr")}. ${she ? "She" : "He"} is ${v("fage")} years old. I like ${she ? "her" : "him"} very much, and I always help ${she ? "her" : "him"} with English.`;
+      T.value = p.compose(k => (st.form[k] || "").trim() || F.find(f => f[0] === k)[2], st.name.trim());
     };
     box.querySelectorAll("[data-f]").forEach(e => { if (st.form[e.dataset.f]) e.value = st.form[e.dataset.f]; e.oninput = () => { st.form[e.dataset.f] = e.value; if (!st.text) make(); else $(".fb", box).textContent = "Metni elle değiştirdiniz. Yeni bilgileri almak için yeniden oluşturun."; save(); }; });
     T.oninput = () => { st.text = T.value; markSeen(p); };
@@ -616,9 +644,11 @@ const route = first => {
   else if (id === "sonuc") $(".end").scrollIntoView(); else if (first !== true) $("#map").scrollIntoView();
 };
 addEventListener("hashchange", route);
-const N = $("#myname"), greet = () => { const n = st.name.trim(); const h = $("#hi1"); if (h) h.textContent = n ? `Hi, ${n}!` : "Hello! I am Jack."; };
-N.value = st.name; greet();
-N.oninput = () => { st.name = N.value; save(); greet(); kinds.rename?.(); };
+const N = $("#myname"), greet = () => WEEK.greet?.(st.name.trim());
+if (!st.name) try { st.name = localStorage.getItem("ydl101-ad") || ""; } catch {}
+N.value = st.name; greet(); kinds.rename?.();
+N.oninput = () => { st.name = N.value; save(); try { localStorage.setItem("ydl101-ad", st.name); } catch {} greet(); kinds.rename?.(); };
+WEEK.boot?.();
 $("#copyres").onclick = () => { const r = results(); copy(`YDL 101 Hafta ${WEEK.no}\nAd: ${st.name || "-"}\nPuan: ${r.got} / ${r.max}\nTamamlanan etkinlik: ${r.n} / ${scored.length}\n` + scored.map(p => `${p.name}: ${st.score[p.id] ?? "-"} / ${maxOf(p)}`).join("\n"), $("#resmsg")); };
 let sure = false;
 $("#reset").onclick = e => { if (!sure) { sure = true; e.target.textContent = "Tüm puanlar silinsin mi? Evet, sil"; return; } st = { name: "", score: {}, seen: {}, form: {}, text: "" }; save(); location.reload(); };
