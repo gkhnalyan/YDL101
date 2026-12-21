@@ -38,7 +38,7 @@ body.on header,body.on #map,body.on .end{display:none}body:not(.on) .act{display
 .tile.ok b::after{content:"";display:inline-block;width:9px;height:15px;border:solid var(--teal);border-width:0 4px 4px 0;rotate:42deg;margin-left:10px}
 .panel{background:var(--bg);border-radius:22px;padding:clamp(16px,3vw,34px)}
 .act{min-height:calc(100vh - 62px);background:var(--pink)}.act>.in{max-width:900px}
-.foot{display:flex;justify-content:space-between;gap:10px}.foot a{color:inherit;font-weight:700;padding:12px 0;text-decoration:none}.foot a:last-child{text-align:right}.foot a:first-child{min-width:0;overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;gap:10px}.foot a{color:inherit;font-weight:700;padding:12px 0;text-decoration:none}.foot a:last-child{text-align:right}.foot a{flex:1 1 0;min-width:0}@media(max-width:350px){.act td,.act th{font-size:12px;padding-inline:3px}}
 .act,.end{padding-block:clamp(24px,4vw,48px)}
 section>.in{display:grid;gap:18px}.act .hint{margin-top:6px}
 button,select,input,textarea{font:inherit;color:inherit}
