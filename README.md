@@ -1,5 +1,5 @@
 # YDL 101
 
-İngilizce etkinlik sayfaları.
+Bu site taşındı: https://gkhnalyan.github.io/YDL/ydl101/
 
-Site: https://gkhnalyan.github.io/YDL101/
+Buradaki sayfalar yalnızca eski QR kodları ve bağlantılar çalışsın diye yeni adreslere yönlendirir.
